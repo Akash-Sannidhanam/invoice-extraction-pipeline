@@ -84,7 +84,9 @@ def line_item_scores(records, stage="final") -> dict:
 
     precision = _ratio(tp, tp + fp)
     recall = _ratio(tp, tp + fn)
-    if precision is None or recall is None:
+    if tp == 0 and (fp or fn):
+        f1 = 0.0  # a total miss is 0, even when precision is undefined because nothing was predicted
+    elif precision is None or recall is None:
         f1 = None
     else:
         f1 = _ratio(2 * precision * recall, precision + recall) or 0.0

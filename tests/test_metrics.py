@@ -141,3 +141,8 @@ def test_compute_all_includes_line_items_before_correction():
     result = compute_all([record(initial=initial, attempts=2)])
     assert result["line_items_initial"]["columns"]["amount"]["accuracy"] == 0.5
     assert result["line_items"]["columns"]["amount"]["accuracy"] == 1.0
+
+
+def test_f1_zero_when_model_outputs_no_line_items():
+    final = {**GOLD, "line_items": []}
+    assert line_item_scores([record(final=final)])["f1"] == 0.0

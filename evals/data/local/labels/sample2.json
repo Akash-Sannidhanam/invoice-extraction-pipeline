@@ -4,25 +4,5 @@
   "subtotal": 18.0,
   "tax_amount": 1.28,
   "total_amount": 20.27,
-  "currency": "USD",
-  "line_items": [
-    {
-      "description": "",
-      "quantity": 1,
-      "unit_price": 5.0,
-      "amount": 5.0
-    },
-    {
-      "description": "",
-      "quantity": 1,
-      "unit_price": 7.0,
-      "amount": 7.0
-    },
-    {
-      "description": "",
-      "quantity": 1,
-      "unit_price": 6.0,
-      "amount": 6.0
-    }
-  ]
+  "currency": "USD"
 }

@@ -1,4 +1,4 @@
-from evals.matching import match_field, fuzzy_match_field, token_f1
+from evals.matching import match_field, fuzzy_match_field, parse_date_candidates, token_f1
 
 
 def test_money():
@@ -67,3 +67,21 @@ def test_align_merged_row_matches_at_most_one():
 def test_align_empty():
     assert align_line_items([], G) == []
     assert align_line_items([], []) == []
+
+
+def test_year_first_dates_are_not_swapped():
+    assert not match_field("invoice_date", "2024-04-03", "2024-03-04")
+    assert match_field("invoice_date", "2024-03-04", "2024-03-04")
+
+
+def test_partial_dates_do_not_fill_in_today():
+    assert parse_date_candidates("May 2014") == set()
+    assert parse_date_candidates("30") == set()
+
+
+def test_alignment_prefers_description_over_amount():
+    gold = [{"description": "Consulting - March", "amount": 700.0},
+            {"description": "Consulting - April", "amount": 500.0}]
+    pred = [{"description": "Consulting - March", "amount": 500.0},
+            {"description": "Consulting - April", "amount": 700.0}]
+    assert sorted(align_line_items(pred, gold)) == [(0, 0), (1, 1)]

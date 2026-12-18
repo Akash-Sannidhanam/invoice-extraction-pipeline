@@ -1,7 +1,7 @@
 import re
 from collections import Counter
 from difflib import SequenceMatcher
-from datetime import date
+from datetime import date, datetime
 
 from dateutil import parser as date_parser
 
@@ -58,14 +58,23 @@ def token_f1(a: str, b: str) -> float:
     return 2 * precision * recall / (precision + recall)
 
 
+YEAR_FIRST = re.compile(r"^\s*\d{4}\D?\d{1,2}\D?\d{1,2}")
+# Two different fill-in defaults: a partial date like "May 2014" parses differently under each
+_DEFAULTS = (datetime(2000, 1, 1), datetime(2001, 2, 2))
+
+
 def parse_date_candidates(s) -> set[date]:
-    # Ambiguous dates like 03/04/2024 get both readings; unparseable strings get none
+    # Ambiguous dates like 03/04/2024 get both readings; year-first dates are never ambiguous.
+    # Unparseable or partial dates get no readings.
+    s = str(s)
     candidates = set()
-    for dayfirst in (False, True):
+    for dayfirst in (False,) if YEAR_FIRST.match(s) else (False, True):
         try:
-            candidates.add(date_parser.parse(str(s), dayfirst=dayfirst).date())
+            readings = {date_parser.parse(s, dayfirst=dayfirst, default=d).date() for d in _DEFAULTS}
         except (ValueError, OverflowError):
-            pass
+            continue
+        if len(readings) == 1:
+            candidates |= readings
     return candidates
 
 
@@ -117,12 +126,13 @@ def align_line_items(pred: list[dict], gold: list[dict]) -> list[tuple[int, int]
             ).ratio()
             if similarity < DESCRIPTION_THRESHOLD:
                 continue
-            amount_bonus = 0.25 if match_field("total_amount", p.get("amount"), g.get("amount")) else 0.0
-            scored.append((similarity + amount_bonus, p_idx, g_idx))
+            # A matching amount only breaks ties; it never outweighs description similarity
+            amount_match = match_field("total_amount", p.get("amount"), g.get("amount"))
+            scored.append((round(similarity, 3), amount_match, p_idx, g_idx))
 
     pairs = []
     used_pred, used_gold = set(), set()
-    for _, p_idx, g_idx in sorted(scored, reverse=True):
+    for _, _, p_idx, g_idx in sorted(scored, reverse=True):
         if p_idx in used_pred or g_idx in used_gold:
             continue
         pairs.append((p_idx, g_idx))
