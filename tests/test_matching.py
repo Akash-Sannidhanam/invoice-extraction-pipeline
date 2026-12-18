@@ -41,3 +41,29 @@ def test_currency():
     assert match_field("currency", "$", "USD")
     assert match_field("currency", "eur", "EUR")
     assert match_field("currency", "€", "EUR")
+
+
+from evals.matching import align_line_items
+
+G = [{"description": "Web hosting (annual)", "quantity": 1, "unit_price": 120.0, "amount": 120.0},
+     {"description": "Domain renewal", "quantity": 2, "unit_price": 15.0, "amount": 30.0}]
+
+
+def test_align_reordered():
+    P = [G[1], G[0]]
+    assert sorted(align_line_items(P, G)) == [(0, 1), (1, 0)]
+
+
+def test_align_missing_and_extra():
+    P = [G[0], {"description": "Totally unrelated thing", "amount": 999.0}]
+    assert align_line_items(P, G) == [(0, 0)]
+
+
+def test_align_merged_row_matches_at_most_one():
+    P = [{"description": "Web hosting (annual) Domain renewal", "amount": 150.0}]
+    assert len(align_line_items(P, G)) <= 1
+
+
+def test_align_empty():
+    assert align_line_items([], G) == []
+    assert align_line_items([], []) == []

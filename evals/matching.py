@@ -1,5 +1,6 @@
 import re
 from collections import Counter
+from difflib import SequenceMatcher
 from datetime import date
 
 from dateutil import parser as date_parser
@@ -33,6 +34,8 @@ FIELD_KIND = {
 
 MONEY_TOLERANCE = 0.01
 FUZZY_THRESHOLD = 0.9
+DESCRIPTION_THRESHOLD = 0.6
+LINE_ITEM_COLUMNS = ("quantity", "unit_price", "amount")
 
 CURRENCY_SYMBOLS = {"$": "USD", "€": "EUR", "£": "GBP", "₹": "INR", "¥": "JPY"}
 
@@ -100,3 +103,29 @@ def fuzzy_match_field(field: str, pred, gold) -> bool:
     if FIELD_KIND[field] != "text" or pred is None or gold is None:
         return match_field(field, pred, gold)
     return token_f1(pred, gold) >= FUZZY_THRESHOLD
+
+
+def align_line_items(pred: list[dict], gold: list[dict]) -> list[tuple[int, int]]:
+    # Greedy assignment: best-scoring pairs first, each row used at most once
+    scored = []
+    for p_idx, p in enumerate(pred):
+        for g_idx, g in enumerate(gold):
+            similarity = SequenceMatcher(
+                None,
+                normalize_text(p.get("description") or ""),
+                normalize_text(g.get("description") or ""),
+            ).ratio()
+            if similarity < DESCRIPTION_THRESHOLD:
+                continue
+            amount_bonus = 0.25 if match_field("total_amount", p.get("amount"), g.get("amount")) else 0.0
+            scored.append((similarity + amount_bonus, p_idx, g_idx))
+
+    pairs = []
+    used_pred, used_gold = set(), set()
+    for _, p_idx, g_idx in sorted(scored, reverse=True):
+        if p_idx in used_pred or g_idx in used_gold:
+            continue
+        pairs.append((p_idx, g_idx))
+        used_pred.add(p_idx)
+        used_gold.add(g_idx)
+    return pairs
