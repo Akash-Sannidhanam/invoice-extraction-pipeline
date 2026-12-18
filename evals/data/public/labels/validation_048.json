@@ -1,0 +1,47 @@
+{
+  "image": "images/validation_048.jpg",
+  "invoice_number": "37959814",
+  "invoice_date": "2013-07-12",
+  "subtotal": 6623.62,
+  "tax_amount": 662.36,
+  "total_amount": 7285.98,
+  "currency": "USD",
+  "line_items": [
+    {
+      "description": "10-Core Gaming Computer Desktop PC Tower HDMI 8GB DDR4 R7 Graphic CUSTOM BUILT",
+      "quantity": 4.0,
+      "unit_price": 348.88,
+      "amount": 1395.52
+    },
+    {
+      "description": "Dell Desktop Computer 3020 Micro Tiny PC Intel i3 4GB 120GB SSD Windows 10 WiFi",
+      "quantity": 5.0,
+      "unit_price": 134.95,
+      "amount": 674.75
+    },
+    {
+      "description": "Custom Gaming Computer Ryzen 7 2700 32GB DDR4 Nvidia RTX 2060 RGB SSD 500GB HDD",
+      "quantity": 2.0,
+      "unit_price": 1092.27,
+      "amount": 2184.54
+    },
+    {
+      "description": "10-Core Gaming Computer Desktop PC Tower 500 GB Quad 8GB AMD R7 GRAPHICS NEW",
+      "quantity": 3.0,
+      "unit_price": 501.32,
+      "amount": 1503.96
+    },
+    {
+      "description": "Dell Desktop Computer PC Optiplex 790 Quad Core i5 8GB 480GB SSD Windows 10 Wifi",
+      "quantity": 5.0,
+      "unit_price": 144.99,
+      "amount": 724.95
+    },
+    {
+      "description": "Dell Desktop ComputerlIntel Core 2 Duo 8GB 1TB HD Windows 10 PC 22\" LCD Wifi",
+      "quantity": 2.0,
+      "unit_price": 69.95,
+      "amount": 139.9
+    }
+  ]
+}

@@ -1,0 +1,53 @@
+{
+  "image": "images/validation_017.jpg",
+  "invoice_number": "64281058",
+  "invoice_date": "2019-11-08",
+  "subtotal": 14014.99,
+  "tax_amount": 1401.5,
+  "total_amount": 15416.49,
+  "currency": "USD",
+  "line_items": [
+    {
+      "description": "Gaming PC Desktop Computer HDMI RGB Intel i7 RTX 2060, HDD+SSD, Windows 10, Wifi",
+      "quantity": 5.0,
+      "unit_price": 999.5,
+      "amount": 4997.5
+    },
+    {
+      "description": "Ryzen Gaming Computer",
+      "quantity": 4.0,
+      "unit_price": 752.0,
+      "amount": 3008.0
+    },
+    {
+      "description": "Custom Built Windows 98 Retro Gaming Industrial PC Computer P2 B Montego II 5GB",
+      "quantity": 1.0,
+      "unit_price": 409.99,
+      "amount": 409.99
+    },
+    {
+      "description": "Dell Optiplex Desktop Computer 790 Core i7 8GB RAM 1TB HD DVD Windows 10 PC Wifi",
+      "quantity": 5.0,
+      "unit_price": 159.95,
+      "amount": 799.75
+    },
+    {
+      "description": "HP Windows 10 Pro Desktop Computer Intel QUAD CORE i5 Wifi, Keyboard & Mouse",
+      "quantity": 2.0,
+      "unit_price": 169.95,
+      "amount": 339.9
+    },
+    {
+      "description": "Dell Optiplex Desktop Computer PC Quad Core i5 16GB 1TB HD Wifi Windows 10 Pro",
+      "quantity": 3.0,
+      "unit_price": 169.95,
+      "amount": 509.85
+    },
+    {
+      "description": "Fast i7 RGB Gaming Desktop PC Computer VR-Ready WiFi AAA Fortnite GTAV PUBG IG3",
+      "quantity": 5.0,
+      "unit_price": 790.0,
+      "amount": 3950.0
+    }
+  ]
+}

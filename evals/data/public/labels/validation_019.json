@@ -1,0 +1,17 @@
+{
+  "image": "images/validation_019.jpg",
+  "invoice_number": "84635791",
+  "invoice_date": "2020-04-17",
+  "subtotal": 319.96,
+  "tax_amount": 32.0,
+  "total_amount": 351.96,
+  "currency": "USD",
+  "line_items": [
+    {
+      "description": "Sony PlayStation 2 Console Black (SCPH-39001) w/ 2 Controllers and 5 Games",
+      "quantity": 4.0,
+      "unit_price": 79.99,
+      "amount": 319.96
+    }
+  ]
+}

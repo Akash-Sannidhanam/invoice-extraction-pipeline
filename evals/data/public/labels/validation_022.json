@@ -1,0 +1,41 @@
+{
+  "image": "images/validation_022.jpg",
+  "invoice_number": "32131502",
+  "invoice_date": "2019-02-26",
+  "subtotal": 6036.43,
+  "tax_amount": 603.64,
+  "total_amount": 6640.07,
+  "currency": "USD",
+  "line_items": [
+    {
+      "description": "FAST Dell Optiplex Windows 10 Desktop Computer Tower C2D 4GB DVD WiFi 17\" LCD",
+      "quantity": 1.0,
+      "unit_price": 124.95,
+      "amount": 124.95
+    },
+    {
+      "description": "Gaming PC Computer RX 580 8GB Ryzen 5 2x8GB Ram",
+      "quantity": 2.0,
+      "unit_price": 400.0,
+      "amount": 800.0
+    },
+    {
+      "description": "AMD Quad Core Custom Built Gaming PC Computer Desktop 16GB 2TB Blue LED",
+      "quantity": 4.0,
+      "unit_price": 509.99,
+      "amount": 2039.96
+    },
+    {
+      "description": "Gaming PC Desktop Computer i5 8GB 120GB SSD+1TB Win10 WIFI +H Keyboard",
+      "quantity": 4.0,
+      "unit_price": 168.88,
+      "amount": 675.52
+    },
+    {
+      "description": "HP ProDesk 600 G5 Mini Desktop Computer i5-9500T 8GB 256GB SSD W10 (new)",
+      "quantity": 4.0,
+      "unit_price": 599.0,
+      "amount": 2396.0
+    }
+  ]
+}

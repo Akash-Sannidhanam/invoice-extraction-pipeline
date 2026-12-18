@@ -1,0 +1,23 @@
+{
+  "image": "images/validation_044.jpg",
+  "invoice_number": "25687531",
+  "invoice_date": "2012-01-10",
+  "subtotal": 1125.0,
+  "tax_amount": 112.5,
+  "total_amount": 1237.5,
+  "currency": "USD",
+  "line_items": [
+    {
+      "description": "Custom Build Dell Desktop Computer i5 I 16GB I 1TB SSD I HDMI Windows 10 PC WiFi",
+      "quantity": 5.0,
+      "unit_price": 99.0,
+      "amount": 495.0
+    },
+    {
+      "description": "Computer Desktop Gaming i5 Ram 16 G",
+      "quantity": 2.0,
+      "unit_price": 315.0,
+      "amount": 630.0
+    }
+  ]
+}
