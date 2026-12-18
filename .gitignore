@@ -24,3 +24,8 @@ batch_report.md
 
 # Temp files
 *.tmp
+
+# Evals
+evals/results/
+evals/data/public/images/
+.superpowers/
