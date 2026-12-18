@@ -56,7 +56,10 @@ def render_markdown(metrics: dict, records: list[dict] | None = None) -> str:
     lines.append("## QA agent lift\n")
     lines.append(f"Invoices sent to the QA agent: {lift['n_corrected']}  ")
     lines.append(f"Field accuracy before correction: {_pct(lift['initial_accuracy'])} → "
-                 f"after: {_pct(lift['final_accuracy'])}\n")
+                 f"after: {_pct(lift['final_accuracy'])}  ")
+    before_amount = metrics["line_items_initial"]["columns"]["amount"]["accuracy"]
+    after_amount = metrics["line_items"]["columns"]["amount"]["accuracy"]
+    lines.append(f"Line-item amount accuracy before correction: {_pct(before_amount)} → after: {_pct(after_amount)}\n")
     rows = [[f"`{f}`", str(s["fixed"]), str(s["broke"])]
             for f, s in lift["per_field"].items() if s["fixed"] or s["broke"]]
     if rows:

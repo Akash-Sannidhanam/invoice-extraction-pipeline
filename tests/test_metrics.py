@@ -134,3 +134,10 @@ def test_no_line_items_either_side():
     gold = {**GOLD, "line_items": []}
     li = line_item_scores([record(gold=gold)])
     assert li["precision"] is None and li["recall"] is None and li["f1"] is None
+
+
+def test_compute_all_includes_line_items_before_correction():
+    initial = {**GOLD, "line_items": [{**GOLD["line_items"][0], "amount": 132.0}, GOLD["line_items"][1]]}
+    result = compute_all([record(initial=initial, attempts=2)])
+    assert result["line_items_initial"]["columns"]["amount"]["accuracy"] == 0.5
+    assert result["line_items"]["columns"]["amount"]["accuracy"] == 1.0

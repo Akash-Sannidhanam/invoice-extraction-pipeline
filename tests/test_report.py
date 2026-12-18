@@ -30,3 +30,10 @@ def test_write_report_creates_files(tmp_path):
     assert path == tmp_path / "report.md"
     assert path.exists()
     assert (tmp_path / "calibration.png").stat().st_size > 0
+
+
+def test_report_shows_line_item_lift():
+    initial = {**FINAL, "line_items": [{"description": "Hosting", "amount": 181.5}]}
+    records = [{**RECORDS[0], "initial": initial, "attempts": 2}]
+    md = render_markdown(compute_all(records), records)
+    assert "Line-item amount accuracy before correction: 0.0% → after: 100.0%" in md

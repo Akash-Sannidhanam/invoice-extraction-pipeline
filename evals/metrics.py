@@ -189,6 +189,7 @@ def compute_all(records) -> dict:
         "field_accuracy": field_accuracy(ok),
         "document_exact_match": document_exact_match(ok),
         "line_items": line_item_scores(ok),
+        "line_items_initial": line_item_scores(ok, stage="initial"),
         "qa_lift": qa_lift(ok),
         "calibration": calibration(ok),
         "threshold_sweep": threshold_sweep(ok),
