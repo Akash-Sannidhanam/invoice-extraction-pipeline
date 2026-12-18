@@ -1,0 +1,30 @@
+{
+  "image": "../../../invoices/sample5.png",
+  "vendor_name": "ForceStore",
+  "vendor_address": "6146 Honey Bluff Parkway, Calder, Michigan, 49628-7978, United States",
+  "invoice_number": "000000005",
+  "invoice_date": "2019-06-10",
+  "due_date": null,
+  "customer_name": "Veronica Costello",
+  "subtotal": 220.0,
+  "tax_amount": 16.65,
+  "total_amount": 243.45,
+  "currency": "USD",
+  "line_items": [
+    {
+      "description": "Luma 7\" Analog Watch",
+      "quantity": 3,
+      "amount": 129.0
+    },
+    {
+      "description": "Fusion Backpack",
+      "quantity": 1,
+      "amount": 59.0
+    },
+    {
+      "description": "Helios Endurance Tank",
+      "quantity": 1,
+      "amount": 32.0
+    }
+  ]
+}

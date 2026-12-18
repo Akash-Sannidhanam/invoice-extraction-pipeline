@@ -1,0 +1,23 @@
+{
+  "image": "../../../invoices/sample1.png",
+  "invoice_date": "2014-05-01",
+  "due_date": null,
+  "subtotal": 2325.0,
+  "tax_amount": 159.84,
+  "total_amount": 2484.84,
+  "currency": "USD",
+  "line_items": [
+    {
+      "description": "Product XYZ",
+      "quantity": 15,
+      "unit_price": 150.0,
+      "amount": 2250.0
+    },
+    {
+      "description": "Product ABC",
+      "quantity": 1,
+      "unit_price": 75.0,
+      "amount": 75.0
+    }
+  ]
+}
