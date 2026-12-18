@@ -9,6 +9,7 @@ from validator import validate_invoice
 
 from evals.metrics import compute_all
 from evals.recording_client import RecordingClient
+from evals.report import write_report
 
 DATA_ROOT = Path(__file__).parent / "data"
 RESULTS_ROOT = Path(__file__).parent / "results"
@@ -77,6 +78,7 @@ def rescore(items: list[dict], run_dir: Path) -> dict:
     records = [{**predictions[item["id"]], "gold": item["gold"]} for item in items if item["id"] in predictions]
     metrics = compute_all(records)
     (run_dir / "metrics.json").write_text(json.dumps(metrics, indent=2, sort_keys=True))
+    write_report(run_dir, metrics, records)
     return metrics
 
 

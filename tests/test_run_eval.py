@@ -112,3 +112,9 @@ def test_rescore_makes_no_calls(dataset, tmp_path):
     (run_dir / "metrics.json").unlink()
     rescore(items, run_dir)
     assert (run_dir / "metrics.json").read_text() == before
+
+
+def test_run_writes_report(dataset, tmp_path):
+    items = load_dataset("toy", data_root=dataset)
+    run(items, RecordingClient(FakeOpenAI([VALID, VALID])), tmp_path / "run")
+    assert (tmp_path / "run" / "report.md").exists()
