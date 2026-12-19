@@ -1,0 +1,33 @@
+{
+  "image": "images/validation_047.jpg",
+  "invoice_number": "42760323",
+  "invoice_date": "2020-09-23",
+  "subtotal": 25329.96,
+  "tax_amount": 2533.0,
+  "total_amount": 27862.96,
+  "currency": "USD",
+  "line_items": [
+    {
+      "description": "YILONG 5'x7.5' Handknotted Silk Carpet Whirlwind Home Decor Classic Rug 0807",
+      "quantity": 3.0,
+      "unit_price": 8400.0
+    },
+    {
+      "description": "Yilong 5'x7' Handknotted Silk Carpet Home Interior Classic Luxury Area Rug 1047",
+      "quantity": 2.0,
+      "amount": 16800.0
+    },
+    {
+      "description": "Fluffy Rugs Anti-slip Area Rug Dining Room Carpet Floor Mat Home Bedroom Decor !",
+      "quantity": 4.0,
+      "unit_price": 4.99,
+      "amount": 19.96
+    },
+    {
+      "description": "Turkish Kayseri Small Kilim Rug, Doormat, Bathmat, Decor Area Rug Carpet 41\"x74\"",
+      "quantity": 2.0,
+      "unit_price": 55.0,
+      "amount": 110.0
+    }
+  ]
+}

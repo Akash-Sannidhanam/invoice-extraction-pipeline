@@ -1,0 +1,25 @@
+{
+  "image": "../../../invoices/sample6.png",
+  "vendor_name": "LuxuryStore",
+  "vendor_address": "6146 Honey Bluff Parkway, Calder, Michigan, 49628-7978, United States",
+  "invoice_number": "6000000001",
+  "invoice_date": "2020-12-14",
+  "due_date": null,
+  "customer_name": "Veronica Costello",
+  "subtotal": 93.0,
+  "tax_amount": 7.67,
+  "total_amount": 110.67,
+  "currency": "USD",
+  "line_items": [
+    {
+      "description": "Luma Analog Watch",
+      "quantity": 1,
+      "amount": 43.0
+    },
+    {
+      "description": "Fusion Backpack",
+      "quantity": 1,
+      "amount": 50.0
+    }
+  ]
+}

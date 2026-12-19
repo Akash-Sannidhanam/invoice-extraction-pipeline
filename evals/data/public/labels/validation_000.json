@@ -1,0 +1,35 @@
+{
+  "image": "images/validation_000.jpg",
+  "invoice_number": "65321852",
+  "invoice_date": "2021-04-11",
+  "subtotal": 194.76,
+  "tax_amount": 19.48,
+  "total_amount": 214.24,
+  "currency": "USD",
+  "line_items": [
+    {
+      "description": "New KID CUDI \"WZRD\" Rap Hip Hop Soul Music Men's Black T-Shirt Size S to 3XL",
+      "quantity": 2.0,
+      "unit_price": 22.49,
+      "amount": 44.98
+    },
+    {
+      "description": "boys bogs waterproof boots youth size 3",
+      "quantity": 1.0,
+      "unit_price": 9.8,
+      "amount": 9.8
+    },
+    {
+      "description": "Joma Boys Youth Gol-102 Soccer Cleats Shoes Size 3.5 White Red Futbol NEW",
+      "quantity": 2.0,
+      "unit_price": 19.99,
+      "amount": 39.98
+    },
+    {
+      "description": "Nike Oncore High Jr 6.0 (Kids) Size 4Y Black, Red, White",
+      "quantity": 4.0,
+      "unit_price": 25.0,
+      "amount": 100.0
+    }
+  ]
+}

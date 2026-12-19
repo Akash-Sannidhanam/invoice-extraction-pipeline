@@ -1,0 +1,22 @@
+{
+  "image": "../../../invoices/sample3.png",
+  "vendor_name": "Payt B.V.",
+  "vendor_address": "Waagstraat 4, 9721 JX, Groningen",
+  "subtotal": 372.0,
+  "total_amount": 450.12,
+  "currency": "EUR",
+  "line_items": [
+    {
+      "description": "Item description",
+      "quantity": 8,
+      "unit_price": 39.0,
+      "amount": 312.0
+    },
+    {
+      "description": "Item description",
+      "quantity": 4,
+      "unit_price": 15.0,
+      "amount": 60.0
+    }
+  ]
+}

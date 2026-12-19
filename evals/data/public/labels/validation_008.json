@@ -1,0 +1,29 @@
+{
+  "image": "images/validation_008.jpg",
+  "invoice_number": "18001573",
+  "invoice_date": "2012-12-30",
+  "subtotal": 100.97,
+  "tax_amount": 10.1,
+  "total_amount": 111.07,
+  "currency": "USD",
+  "line_items": [
+    {
+      "description": "mDesign Metal Wine Rack Storage Organizer, 6 Bottles Chrome",
+      "quantity": 3.0,
+      "unit_price": 22.99,
+      "amount": 68.97
+    },
+    {
+      "description": "New Never Used CROFTON CHEFS COLLECTION WINE COOLING STICK IN PACKAGE",
+      "quantity": 4.0,
+      "unit_price": 3.0,
+      "amount": 12.0
+    },
+    {
+      "description": "Refinery Wine Opener",
+      "quantity": 2.0,
+      "unit_price": 10.0,
+      "amount": 20.0
+    }
+  ]
+}

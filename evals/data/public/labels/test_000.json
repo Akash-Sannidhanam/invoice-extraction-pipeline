@@ -1,0 +1,17 @@
+{
+  "image": "images/test_000.jpg",
+  "invoice_number": "97159829",
+  "invoice_date": "2015-09-18",
+  "subtotal": 889.2,
+  "tax_amount": 88.92,
+  "total_amount": 978.12,
+  "currency": "USD",
+  "line_items": [
+    {
+      "description": "12\" Marble Lapis Inlay Chess Table Top With 2\" Pieces & 15\" Wooden Stand W537",
+      "quantity": 2.0,
+      "unit_price": 444.6,
+      "amount": 889.2
+    }
+  ]
+}

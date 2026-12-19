@@ -1,0 +1,29 @@
+{
+  "image": "images/test_014.jpg",
+  "invoice_number": "67856369",
+  "invoice_date": "2020-05-27",
+  "subtotal": 4502.56,
+  "tax_amount": 450.26,
+  "total_amount": 4952.82,
+  "currency": "USD",
+  "line_items": [
+    {
+      "description": "24 Inches Round Marble Coffee Table Top Inlay Sofa Table with Geometrical Design",
+      "quantity": 4.0,
+      "unit_price": 446.25,
+      "amount": 1785.0
+    },
+    {
+      "description": "30\"x30\" Marble Black Top Table Semi Precious Bird Art Black Friday Gift Décor",
+      "quantity": 1.0,
+      "unit_price": 2399.0,
+      "amount": 2399.0
+    },
+    {
+      "description": "2 Industrial Live edge Legs 16\" Tall Cast Aluminum Cast Iron Coffee Table Bench",
+      "quantity": 2.0,
+      "unit_price": 159.28,
+      "amount": 318.56
+    }
+  ]
+}

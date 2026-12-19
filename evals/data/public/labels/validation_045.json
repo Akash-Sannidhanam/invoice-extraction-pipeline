@@ -1,0 +1,47 @@
+{
+  "image": "images/validation_045.jpg",
+  "invoice_number": "30885203",
+  "invoice_date": "2020-03-28",
+  "subtotal": 322.79,
+  "tax_amount": 32.28,
+  "total_amount": 355.07,
+  "currency": "USD",
+  "line_items": [
+    {
+      "description": "CORK POPS Black WINE OPENER and Foil Remover",
+      "quantity": 3.0,
+      "unit_price": 8.0,
+      "amount": 24.0
+    },
+    {
+      "description": "Stemware Rack Display Kitchen Wine Glass Holder Bottle Carbon Steel Free Punch",
+      "quantity": 3.0,
+      "unit_price": 42.32,
+      "amount": 126.96
+    },
+    {
+      "description": "Bicycle Wine Bottle Holder/Excellent Condition",
+      "quantity": 4.0,
+      "unit_price": 4.99,
+      "amount": 19.96
+    },
+    {
+      "description": "Vintage Anjou Water Goblets/Wine Glass New Set by Leonard Silver MFG 4 Piece Set",
+      "quantity": 3.0,
+      "unit_price": 9.0,
+      "amount": 27.0
+    },
+    {
+      "description": "Wine Things Unlimited - Tipsy Wine Elf Pewter Wine Bottle Stopper/Cork",
+      "quantity": 5.0,
+      "unit_price": 8.99,
+      "amount": 44.95
+    },
+    {
+      "description": "Waterford Elegance Chardonnay Wine Glass, Pair - 40001097 New In Box",
+      "quantity": 4.0,
+      "unit_price": 19.98,
+      "amount": 79.92
+    }
+  ]
+}

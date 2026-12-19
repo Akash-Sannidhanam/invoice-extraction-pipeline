@@ -1,0 +1,23 @@
+{
+  "image": "images/validation_038.jpg",
+  "invoice_number": "61669642",
+  "invoice_date": "2013-11-12",
+  "subtotal": 137.62,
+  "tax_amount": 13.76,
+  "total_amount": 151.38,
+  "currency": "USD",
+  "line_items": [
+    {
+      "description": "Jesus (Hardback or Cased Book)",
+      "quantity": 4.0,
+      "unit_price": 31.96,
+      "amount": 127.84
+    },
+    {
+      "description": "Haida: Their Art and Culture",
+      "quantity": 2.0,
+      "unit_price": 4.89,
+      "amount": 9.78
+    }
+  ]
+}

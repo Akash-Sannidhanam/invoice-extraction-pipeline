@@ -1,0 +1,53 @@
+{
+  "image": "images/validation_049.jpg",
+  "invoice_number": "40949664",
+  "invoice_date": "2020-05-12",
+  "subtotal": 382.95,
+  "tax_amount": 38.3,
+  "total_amount": 421.25,
+  "currency": "USD",
+  "line_items": [
+    {
+      "description": "R&M; RICHARDS WOMAN'S BLUE DRESS With Rhinestone Accent Short Sleeves Sz 16W",
+      "quantity": 3.0,
+      "unit_price": 29.99,
+      "amount": 89.97
+    },
+    {
+      "description": "SCOTT MCCINTOCK SIZE 12 BLACK PARTY DRESS WITH SPARKLIND TOP",
+      "quantity": 5.0,
+      "unit_price": 25.0,
+      "amount": 125.0
+    },
+    {
+      "description": "Vintage Gothic Lolita Dress Women Loose Puff Sleeve Pure Color Princess Dresses",
+      "quantity": 3.0,
+      "unit_price": 22.77,
+      "amount": 68.31
+    },
+    {
+      "description": "NWOT Italian Dress Grey Black Size XS Made in Italy",
+      "quantity": 1.0,
+      "unit_price": 44.99,
+      "amount": 44.99
+    },
+    {
+      "description": "14 Colors Women Spaghetti Strap Bodycon Mini Dress Sexy Party Club Wear Dresses",
+      "quantity": 4.0,
+      "unit_price": 4.71,
+      "amount": 18.84
+    },
+    {
+      "description": "KAREN SCOTT 3X DRESS",
+      "quantity": 1.0,
+      "unit_price": 5.99,
+      "amount": 5.99
+    },
+    {
+      "description": "Adult Kids Pokemon Pikachu Kigurumi Pajama Cosplay Christmas Costume Sleepwear",
+      "quantity": 3.0,
+      "unit_price": 9.95,
+      "amount": 29.85
+    }
+  ]
+}

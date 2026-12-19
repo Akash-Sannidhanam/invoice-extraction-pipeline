@@ -1,0 +1,47 @@
+{
+  "image": "images/test_013.jpg",
+  "invoice_number": "96051364",
+  "invoice_date": "2020-04-28",
+  "subtotal": 143572.15,
+  "tax_amount": 14357.22,
+  "total_amount": 1579929.37,
+  "currency": "USD",
+  "line_items": [
+    {
+      "description": "49\"x22\" Marble Top Center Table Carnelian Mosaic Italian Art Christmas Gift Arts",
+      "quantity": 4.0,
+      "unit_price": 2400.0,
+      "amount": 9600.0
+    },
+    {
+      "description": "6'x3' Marble Dining Center Table With Black Top Floral Collectible Inlaid E963",
+      "quantity": 3.0,
+      "unit_price": 6040.4,
+      "amount": 18121.2
+    },
+    {
+      "description": "7'x4' Blue Random Marble Dining Hallway Table Top Lapis Lazuli Inlay Decor E947A",
+      "quantity": 5.0,
+      "unit_price": 8194.09,
+      "amount": 40970.45
+    },
+    {
+      "description": "36\" Marble White Top Counter Table Lapis Inlaid Pietradura Art Christmas Gifts",
+      "quantity": 3.0,
+      "unit_price": 3200.0,
+      "amount": 9600.0
+    },
+    {
+      "description": "6'x3' White Marble Dining Table Top Multi Inlay Floral Elephant Art Decor H4952",
+      "quantity": 5.0,
+      "unit_price": 6408.49,
+      "amount": 32042.45
+    },
+    {
+      "description": "6'x3' Marble Dining Center Table Marquetry Inlay Italian Mosaic Patio Arts H3112",
+      "quantity": 5.0,
+      "unit_price": 6647.61,
+      "amount": 33238.05
+    }
+  ]
+}

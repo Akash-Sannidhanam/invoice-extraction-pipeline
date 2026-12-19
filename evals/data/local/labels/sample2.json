@@ -1,0 +1,8 @@
+{
+  "image": "../../../invoices/sample2.png",
+  "due_date": null,
+  "subtotal": 18.0,
+  "tax_amount": 1.28,
+  "total_amount": 20.27,
+  "currency": "USD"
+}

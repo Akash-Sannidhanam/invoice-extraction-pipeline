@@ -1,0 +1,53 @@
+{
+  "image": "images/validation_028.jpg",
+  "invoice_number": "97675851",
+  "invoice_date": "2016-05-25",
+  "subtotal": 140.67,
+  "tax_amount": 14.07,
+  "total_amount": 154.74,
+  "currency": "USD",
+  "line_items": [
+    {
+      "description": "Lives of the Artists, Vol. 2",
+      "quantity": 4.0,
+      "unit_price": 4.49,
+      "amount": 17.96
+    },
+    {
+      "description": "A Woman of Substance",
+      "quantity": 2.0,
+      "unit_price": 4.89,
+      "amount": 9.78
+    },
+    {
+      "description": "The Heart of Rock & Soul by Dave Marsh",
+      "quantity": 2.0,
+      "unit_price": 4.49,
+      "amount": 8.98
+    },
+    {
+      "description": "The Epic of Gilgamesh",
+      "quantity": 5.0,
+      "unit_price": 4.49,
+      "amount": 22.45
+    },
+    {
+      "description": "CCNA 200-301 50GB AUG 2020 Cisco Video/Official Books/Exam Dumps/Licences",
+      "quantity": 3.0,
+      "unit_price": 1.99,
+      "amount": 5.97
+    },
+    {
+      "description": "Theodore Boone: The Activist by John Grisham",
+      "quantity": 1.0,
+      "unit_price": 4.49,
+      "amount": 4.49
+    },
+    {
+      "description": "Sasinowski M-Heir Of Ra BOOK NEW",
+      "quantity": 4.0,
+      "unit_price": 17.76,
+      "amount": 71.04
+    }
+  ]
+}
