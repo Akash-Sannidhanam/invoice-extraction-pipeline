@@ -27,6 +27,100 @@ Built with OpenAI GPT-4o-mini, Streamlit, and Pydantic.
 | **Markdown Reports** | Downloadable batch reports with review queues |
 | **Batch Processing** | Process entire folders of invoices with aggregate metrics |
 
+## 📊 Evaluation
+
+Measured on hand-labeled invoices with a reproducible eval suite in [`evals/`](evals/). Every number below comes from one command, and cached predictions can be re-scored without any API calls.
+
+**Datasets**
+
+| Set | Invoices | Source |
+|-----|----------|--------|
+| Public | 50 | Held-out test + validation splits of [katanaml-org/invoices-donut-data-v1](https://huggingface.co/datasets/katanaml-org/invoices-donut-data-v1) (MIT), seed 42 — see [SOURCE.md](evals/data/public/SOURCE.md) |
+| Local | 5 | This repo's [`invoices/`](invoices/) samples, hand-labeled from the images ([labels](evals/data/local/labels/)) |
+
+The public invoices are clean, computer-generated documents. The local set is small but messier: real-world templates, including one low-resolution scan.
+
+### Field accuracy
+
+| Field | Public (N) | Local (N) |
+|-------|-----------|-----------|
+| Invoice number | 98.0% (50) | 100% (2) |
+| Invoice date | 100% (50) | 100% (3) |
+| Subtotal | 100% (50) | 80.0% (5) |
+| Tax amount | 100% (50) | 50.0% (4) |
+| Total amount | 98.0% (50) | 80.0% (5) |
+| Currency | 87.2% (47) | 100% (5) |
+| Vendor name / address | — | 100% (3) / 100% (3) |
+| Customer name | — | 100% (2) |
+| Due date | — | 100% (4) |
+| **Invoice fully correct** | **86.0%** | **60.0%** |
+
+"—" means the dataset doesn't label that field. Unlabeled fields are excluded from scoring rather than counted as wrong.
+
+### Line items
+
+| | Public | Local |
+|--|--------|-------|
+| Rows found (precision / recall) | 100% / 100% (228 rows) | 100% / 100% (9 rows) |
+| Quantity accuracy | 100% | 100% |
+| Unit price accuracy | 99.1% | 100% |
+| Amount accuracy | 83.8% | 100% |
+
+### Does the QA agent help?
+
+| | Public | Local |
+|--|--------|-------|
+| Invoices sent for correction | 29 / 50 | 4 / 5 |
+| Field accuracy, before → after | 96.3% → 97.3% | 83.3% → 88.9% |
+| Line-item amount accuracy, before → after | 38.6% → 83.8% | 87.5% → 100% |
+| Fields fixed / broken by a retry | 4 / 1 | 2 / 0 |
+
+The QA agent earns its keep mostly on line items. On invoices with VAT, the first pass often reports the VAT-inclusive line amount, so the line items don't add up to the subtotal. That fails validation, and the retry usually corrects it. Retries aren't free of risk: on one public invoice, a correct invoice number came back with an extra digit.
+
+### Are the confidence scores useful?
+
+Not yet. On both datasets, every field-level confidence the model reported fell between 0.8 and 1.0, so the scores can't separate good extractions from bad ones:
+
+| | Public | Local |
+|--|--------|-------|
+| Mean reported confidence vs. actual accuracy | 0.99 vs 99.2% | 0.95 vs 85.7% |
+| Invoices auto-approved at the default 0.85 threshold | 100% | 60% |
+| …of which contain a wrong field | 14.0% | 33.3% |
+
+On the public set, raising the threshold makes this slightly worse rather than better (around 16% wrong at 0.90–0.95). Two misses that were approved anyway:
+- A total of `1579929.37` read as `157929.37`, with confidence 1.0.
+- A tax of `159.84` read as `153.84`, with confidence 0.9. Validation flagged the invoice and two QA retries didn't fix it, yet it was still approved at 0.855 overall.
+
+### Cost & latency (GPT-4o-mini)
+
+| Per invoice (mean) | Public | Local |
+|--------------------|--------|-------|
+| Cost | $0.0102 | $0.0121 |
+| Latency | 10.4 s | 10.0 s |
+| Share of cost spent on QA retries | 42% | 65% |
+
+### How scoring works
+
+- **Money:** correct within ±0.01.
+- **Dates:** compared as calendar dates. Year-first dates are read one way. Ambiguous dates like `03/04/2024` count as correct under either the day-first or month-first reading. Partial dates never match.
+- **Invoice numbers:** exact match, ignoring case, whitespace, and `#`.
+- **Names and addresses:** exact match after lowercasing and stripping punctuation. A "fuzzy" score (token F1 ≥ 0.9) is also in the full report.
+- **Currency:** symbols mapped to ISO codes (`$`→USD).
+- **Line items:** paired to the correct rows by description similarity (≥ 0.6, greedy best-first), with a matching amount used only to break ties.
+- **Misses and hallucinations:** a field that should be empty but was filled counts as a hallucination; a field that should be filled but was empty counts as a miss.
+
+### Reproduce
+
+```bash
+pip install -r requirements-dev.txt
+pytest                                                 # scoring logic tests, no API calls
+python -m evals.fetch_public --n 50 --seed 42          # download the public sample
+python -m evals.run_eval --dataset local               # or: public | all
+python -m evals.run_eval --rescore evals/results/<run> # re-score cached predictions for free
+```
+
+Each run writes `predictions.jsonl`, `metrics.json`, and a full `report.md` with per-invoice errors to `evals/results/<run>/`.
+
 ## 🏗️ Architecture
 
 ```
@@ -120,7 +214,10 @@ python batch.py invoices
 ├── validator.py           # Deterministic validation checks
 ├── qa_agent.py            # Self-correcting QA agent
 ├── schemas.py             # Pydantic data models
+├── evals/                 # Eval suite: scoring, runner, reports, labeled data
+├── tests/                 # Tests for the eval scoring logic
 ├── requirements.txt       # Python dependencies
+├── requirements-dev.txt   # Eval + test dependencies
 ├── .env                   # API keys (git-ignored)
 ├── .gitignore             # Files excluded from Git
 └── invoices/              # Sample invoice images
