@@ -146,3 +146,9 @@ def test_compute_all_includes_line_items_before_correction():
 def test_f1_zero_when_model_outputs_no_line_items():
     final = {**GOLD, "line_items": []}
     assert line_item_scores([record(final=final)])["f1"] == 0.0
+
+
+def test_cost_charges_cached_input_at_cached_rate():
+    calls = [{"stage": "initial", "input_tokens": 1_000_000, "cached_tokens": 1_000_000,
+              "output_tokens": 0, "seconds": 1.0}]
+    assert cost_latency([record(calls=calls)])["per_invoice"]["usd"] == pytest.approx(0.075)

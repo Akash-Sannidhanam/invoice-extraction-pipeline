@@ -61,16 +61,34 @@ def map_record(gt: dict) -> dict:
         gold["currency"] = "USD"
 
     # amount is the net worth, matching how the validator sums line items against the subtotal
-    gold["line_items"] = [
-        {
-            "description": item.get("item_desc") or "",
-            "quantity": parse_amount(item.get("item_qty")),
-            "unit_price": parse_amount(item.get("item_net_price")),
-            "amount": parse_amount(item.get("item_net_worth")),
-        }
-        for item in parse["items"]
-    ]
+    gold["line_items"] = [_map_item(item) for item in parse["items"]]
     return gold
+
+
+def _map_item(item: dict) -> dict:
+    # Values the dataset doesn't give are left out (unlabeled), not set to null.
+    # A few items carry their net worth under "total_net_worth" instead of "item_net_worth".
+    raw = {
+        "quantity": item.get("item_qty"),
+        "unit_price": item.get("item_net_price"),
+        "amount": item.get("item_net_worth") or item.get("total_net_worth"),
+    }
+    mapped = {"description": item.get("item_desc") or ""}
+    mapped.update({key: parse_amount(value) for key, value in raw.items() if parse_amount(value) is not None})
+    return mapped
+
+
+def write_sample(sample: list[tuple[str, bytes, dict]], out_dir: Path):
+    images_dir, labels_dir = out_dir / "images", out_dir / "labels"
+    images_dir.mkdir(parents=True, exist_ok=True)
+    labels_dir.mkdir(parents=True, exist_ok=True)
+    # Remove files from an earlier sample so the dataset matches this one exactly
+    for stale in [*labels_dir.glob("*.json"), *images_dir.glob("*.jpg")]:
+        stale.unlink()
+    for name, image_bytes, gt in sorted(sample):
+        (images_dir / f"{name}.jpg").write_bytes(image_bytes)
+        label = {"image": f"images/{name}.jpg", **map_record(gt)}
+        (labels_dir / f"{name}.json").write_text(json.dumps(label, indent=2, ensure_ascii=False) + "\n")
 
 
 def main():
@@ -90,13 +108,7 @@ def main():
 
     sample = random.Random(args.seed).sample(rows, min(args.n, len(rows)))
 
-    images_dir, labels_dir = OUT_DIR / "images", OUT_DIR / "labels"
-    images_dir.mkdir(parents=True, exist_ok=True)
-    labels_dir.mkdir(parents=True, exist_ok=True)
-    for name, image_bytes, gt in sorted(sample):
-        (images_dir / f"{name}.jpg").write_bytes(image_bytes)
-        label = {"image": f"images/{name}.jpg", **map_record(gt)}
-        (labels_dir / f"{name}.json").write_text(json.dumps(label, indent=2, ensure_ascii=False) + "\n")
+    write_sample(sample, OUT_DIR)
 
     (OUT_DIR / "SOURCE.md").write_text(
         f"# Public eval set\n\n"

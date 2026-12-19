@@ -59,3 +59,26 @@ def test_malformed_records_rejected():
 def test_unparseable_date_left_unlabeled():
     gt = {"gt_parse": {**GT["gt_parse"], "header": {**GT["gt_parse"]["header"], "invoice_date": "18.09.2015x"}}}
     assert "invoice_date" not in map_record(gt)
+
+
+def _with_items(items):
+    return {"gt_parse": {**GT["gt_parse"], "items": items}}
+
+
+def test_missing_item_values_are_absent_not_null():
+    item = {"item_desc": "Widget", "item_qty": "1,00", "item_net_price": "5,00"}
+    assert map_record(_with_items([item]))["line_items"] == [
+        {"description": "Widget", "quantity": pytest.approx(1.0), "unit_price": pytest.approx(5.0)}]
+
+
+def test_alternate_item_net_worth_key():
+    item = {"item_desc": "Widget", "item_qty": "1,00", "item_net_price": "29,20", "total_net_worth": "29,20"}
+    assert map_record(_with_items([item]))["line_items"][0]["amount"] == pytest.approx(29.20)
+
+
+def test_write_sample_removes_stale_files(tmp_path):
+    from evals.fetch_public import write_sample
+    write_sample([("old_001", b"x", GT), ("old_002", b"x", GT)], tmp_path)
+    write_sample([("new_001", b"y", GT)], tmp_path)
+    assert sorted(p.name for p in (tmp_path / "labels").iterdir()) == ["new_001.json"]
+    assert sorted(p.name for p in (tmp_path / "images").iterdir()) == ["new_001.jpg"]

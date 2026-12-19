@@ -35,7 +35,7 @@ def render_markdown(metrics: dict, records: list[dict] | None = None) -> str:
         "# Evaluation Report\n",
         f"**Invoices scored:** {metrics['n_invoices']}  ",
         f"**Errors (excluded):** {metrics['n_errors']}  ",
-        f"**Document exact match:** {_pct(metrics['document_exact_match'])}\n",
+        f"**All labeled scalar fields correct:** {_pct(metrics['document_exact_match'])}\n",
     ]
 
     lines.append("## Field accuracy\n")

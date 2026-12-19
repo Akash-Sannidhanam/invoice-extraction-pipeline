@@ -13,6 +13,7 @@ class _RecordingResponses:
         self._owner.calls.append({
             "stage": self._owner.stage,
             "input_tokens": getattr(usage, "input_tokens", 0) or 0,
+            "cached_tokens": getattr(getattr(usage, "input_tokens_details", None), "cached_tokens", 0) or 0,
             "output_tokens": getattr(usage, "output_tokens", 0) or 0,
             "seconds": seconds,
         })

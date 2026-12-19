@@ -118,3 +118,25 @@ def test_run_writes_report(dataset, tmp_path):
     items = load_dataset("toy", data_root=dataset)
     run(items, RecordingClient(FakeOpenAI([VALID, VALID])), tmp_path / "run")
     assert (tmp_path / "run" / "report.md").exists()
+
+
+def test_recording_client_records_cached_tokens():
+    fake = FakeOpenAI([VALID])
+    response = SimpleNamespace(output_parsed=VALID, usage=SimpleNamespace(
+        input_tokens=100, output_tokens=20, input_tokens_details=SimpleNamespace(cached_tokens=60)))
+    fake.responses = SimpleNamespace(parse=lambda **kw: response)
+    client = RecordingClient(fake)
+    client.responses.parse(model="x")
+    assert client.calls[0]["cached_tokens"] == 60
+
+
+def test_rescore_cli_defaults_to_the_run_datasets(dataset, tmp_path, monkeypatch):
+    import shutil
+    from evals import run_eval
+    shutil.copytree(dataset / "toy", dataset / "public")
+    shutil.copytree(dataset / "toy", dataset / "local")
+    monkeypatch.setattr(run_eval, "DATA_ROOT", dataset)
+    run_dir = tmp_path / "run"
+    run(load_dataset("public", data_root=dataset), RecordingClient(FakeOpenAI([VALID, VALID])), run_dir)
+    run_eval.main(["--rescore", str(run_dir)])  # no --dataset: must not fall back to local
+    assert json.loads((run_dir / "metrics.json").read_text())["n_invoices"] == 2

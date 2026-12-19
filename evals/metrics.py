@@ -7,7 +7,7 @@ from evals.matching import (
 )
 
 # gpt-4o-mini pricing, USD per 1M tokens
-PRICE_PER_M = {"input": 0.15, "output": 0.60}
+PRICE_PER_M = {"input": 0.15, "cached_input": 0.075, "output": 0.60}
 
 DEFAULT_THRESHOLDS = (0.5, 0.6, 0.7, 0.8, 0.85, 0.9, 0.95)
 
@@ -158,16 +158,20 @@ def threshold_sweep(records, thresholds=DEFAULT_THRESHOLDS) -> list[dict]:
 
 def _usage_summary(records, stages) -> dict:
     n = len(records)
-    totals = {"input_tokens": 0, "output_tokens": 0, "seconds": 0.0}
+    totals = {"input_tokens": 0, "cached_tokens": 0, "output_tokens": 0, "seconds": 0.0}
     for r in records:
         for call in r["calls"]:
             if call["stage"] in stages:
                 for key in totals:
-                    totals[key] += call[key]
+                    # Runs recorded before cached tokens were tracked have no cached_tokens key
+                    totals[key] += call.get(key, 0)
     summary = {key: _ratio(value, n) for key, value in totals.items()}
     if n:
+        uncached = summary["input_tokens"] - summary["cached_tokens"]
         summary["usd"] = (
-            summary["input_tokens"] * PRICE_PER_M["input"] + summary["output_tokens"] * PRICE_PER_M["output"]
+            uncached * PRICE_PER_M["input"]
+            + summary["cached_tokens"] * PRICE_PER_M["cached_input"]
+            + summary["output_tokens"] * PRICE_PER_M["output"]
         ) / 1_000_000
     else:
         summary["usd"] = None

@@ -58,7 +58,9 @@ def token_f1(a: str, b: str) -> float:
     return 2 * precision * recall / (precision + recall)
 
 
-YEAR_FIRST = re.compile(r"^\s*\d{4}\D?\d{1,2}\D?\d{1,2}")
+YEAR_FIRST = re.compile(r"^\s*\d{4}\s*\D?\s*\d{1,2}\s*\D?\s*\d{1,2}")
+# Weekday names let dateutil invent a day for partial dates ("October 2015 Monday"), so drop them
+WEEKDAY = re.compile(r"\b(mon|tue|tues|wed|thu|thur|thurs|fri|sat|sun)(day|sday|nesday|rsday|urday)?\b\.?,?", re.I)
 # Two different fill-in defaults: a partial date like "May 2014" parses differently under each
 _DEFAULTS = (datetime(2000, 1, 1), datetime(2001, 2, 2))
 
@@ -66,7 +68,7 @@ _DEFAULTS = (datetime(2000, 1, 1), datetime(2001, 2, 2))
 def parse_date_candidates(s) -> set[date]:
     # Ambiguous dates like 03/04/2024 get both readings; year-first dates are never ambiguous.
     # Unparseable or partial dates get no readings.
-    s = str(s)
+    s = WEEKDAY.sub(" ", str(s))
     candidates = set()
     for dayfirst in (False,) if YEAR_FIRST.match(s) else (False, True):
         try:
@@ -96,7 +98,8 @@ def match_field(field: str, pred, gold) -> bool:
     kind = FIELD_KIND[field]
     if kind == "money":
         try:
-            return abs(float(pred) - float(gold)) <= MONEY_TOLERANCE
+            # Small epsilon keeps the one-cent boundary inclusive despite float error
+            return abs(float(pred) - float(gold)) <= MONEY_TOLERANCE + 1e-9
         except (TypeError, ValueError):
             return False
     if kind == "date":

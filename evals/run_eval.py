@@ -16,8 +16,8 @@ RESULTS_ROOT = Path(__file__).parent / "results"
 DATASETS = ("local", "public")
 
 
-def load_dataset(name: str, data_root: Path = DATA_ROOT) -> list[dict]:
-    dataset_dir = Path(data_root) / name
+def load_dataset(name: str, data_root: Path | None = None) -> list[dict]:
+    dataset_dir = Path(data_root or DATA_ROOT) / name
     items = []
     for label_path in sorted((dataset_dir / "labels").glob("*.json")):
         gold = json.loads(label_path.read_text())
@@ -103,15 +103,18 @@ def run(items: list[dict], client: RecordingClient, run_dir: Path) -> dict:
     return rescore(items, run_dir)
 
 
-def main():
+def main(argv=None):
     parser = argparse.ArgumentParser(description="Run the invoice extraction eval suite")
-    parser.add_argument("--dataset", choices=(*DATASETS, "all"), default="local")
+    parser.add_argument("--dataset", choices=(*DATASETS, "all"),
+                        help="Default: local for a new run; every dataset in the run for --rescore")
     parser.add_argument("--limit", type=int, help="Only evaluate the first N invoices")
     parser.add_argument("--run-dir", type=Path, help="Existing run directory to resume")
     parser.add_argument("--rescore", type=Path, metavar="RUN_DIR", help="Re-score cached predictions, no API calls")
-    args = parser.parse_args()
+    args = parser.parse_args(argv)
 
-    names = DATASETS if args.dataset == "all" else (args.dataset,)
+    # Rescoring only scores ids present in the run, so loading every dataset keeps the run's own invoices
+    dataset = args.dataset or ("all" if args.rescore else "local")
+    names = DATASETS if dataset == "all" else (dataset,)
     items = [item for name in names for item in load_dataset(name)][: args.limit]
 
     if args.rescore:
@@ -122,7 +125,7 @@ def main():
         from openai import OpenAI
 
         load_dotenv()
-        run_dir = args.run_dir or RESULTS_ROOT / f"{datetime.now():%Y%m%d-%H%M%S}_{args.dataset}"
+        run_dir = args.run_dir or RESULTS_ROOT / f"{datetime.now():%Y%m%d-%H%M%S}_{dataset}"
         metrics = run(items, RecordingClient(OpenAI()), run_dir)
 
     print(f"\n{metrics['n_invoices']} invoices scored, {metrics['n_errors']} errors → {run_dir}")

@@ -53,7 +53,7 @@ The public invoices are clean, computer-generated documents. The local set is sm
 | Vendor name / address | — | 100% (3) / 100% (3) |
 | Customer name | — | 100% (2) |
 | Due date | — | 100% (4) |
-| **Invoice fully correct** | **86.0%** | **60.0%** |
+| **All labeled scalar fields correct** | **86.0%** | **60.0%** |
 
 "—" means the dataset doesn't label that field. Unlabeled fields are excluded from scoring rather than counted as wrong.
 
@@ -63,8 +63,8 @@ The public invoices are clean, computer-generated documents. The local set is sm
 |--|--------|-------|
 | Rows found (precision / recall) | 100% / 100% (228 rows) | 100% / 100% (9 rows) |
 | Quantity accuracy | 100% | 100% |
-| Unit price accuracy | 99.1% | 100% |
-| Amount accuracy | 83.8% | 100% |
+| Unit price accuracy | 99.6% | 100% |
+| Amount accuracy | 85.0% | 100% |
 
 ### Does the QA agent help?
 
@@ -72,7 +72,7 @@ The public invoices are clean, computer-generated documents. The local set is sm
 |--|--------|-------|
 | Invoices sent for correction | 29 / 50 | 4 / 5 |
 | Field accuracy, before → after | 96.3% → 97.3% | 83.3% → 88.9% |
-| Line-item amount accuracy, before → after | 38.6% → 83.8% | 87.5% → 100% |
+| Line-item amount accuracy, before → after | 39.6% → 85.0% | 87.5% → 100% |
 | Fields fixed / broken by a retry | 4 / 1 | 2 / 0 |
 
 The QA agent earns its keep mostly on line items. On invoices with VAT, the first pass often reports the VAT-inclusive line amount, so the line items don't add up to the subtotal. That fails validation, and the retry usually corrects it. Retries aren't free of risk: on one public invoice, a correct invoice number came back with an extra digit.

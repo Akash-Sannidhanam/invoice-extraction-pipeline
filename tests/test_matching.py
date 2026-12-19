@@ -85,3 +85,18 @@ def test_alignment_prefers_description_over_amount():
     pred = [{"description": "Consulting - March", "amount": 500.0},
             {"description": "Consulting - April", "amount": 700.0}]
     assert sorted(align_line_items(pred, gold)) == [(0, 0), (1, 1)]
+
+
+def test_year_first_with_spaced_separators_not_swapped():
+    assert not match_field("invoice_date", "2013 / 12 / 07", "2013-07-12")
+    assert match_field("invoice_date", "2013 / 07 / 12", "2013-07-12")
+
+
+def test_weekday_does_not_complete_partial_date():
+    assert parse_date_candidates("October 2015 Monday") == set()
+    assert match_field("invoice_date", "Monday, October 5, 2015", "2015-10-05")
+
+
+def test_one_cent_boundary_is_inclusive():
+    assert match_field("total_amount", 6623.63, 6623.62)
+    assert not match_field("total_amount", 6623.64, 6623.62)
